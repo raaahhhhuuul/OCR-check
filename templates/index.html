@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan to Notes AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="card">
+      <header class="card-header">
+        <p class="eyebrow">OCR + Structuring Pipeline</p>
+        <h1>Scan to Notes AI</h1>
+        <p class="subtitle">Convert image-based PDFs into clean, editable study notes.</p>
+      </header>
+
+      <div id="dropZone" class="drop-zone" aria-label="Upload PDF area">
+        <input id="pdfInput" type="file" accept="application/pdf" hidden />
+        <div class="drop-icon">PDF</div>
+        <p class="drop-title">Drag and drop your scanned PDF here</p>
+        <p class="drop-text">or</p>
+        <button id="pickFileBtn" type="button" class="btn btn-secondary">Choose File</button>
+        <p id="selectedFileName" class="selected-file">No file selected</p>
+      </div>
+
+      <div class="actions">
+        <button id="convertBtn" class="btn btn-primary" type="button">Convert to Notes</button>
+      </div>
+
+      <section id="statusPanel" class="status-panel hidden" aria-live="polite">
+        <div class="spinner" id="spinner"></div>
+        <p id="progressText">Preparing...</p>
+      </section>
+
+      <section id="messageBox" class="message hidden"></section>
+
+      <section id="outputSection" class="output hidden">
+        <div class="output-head">
+          <h2>Preview</h2>
+          <p id="wordCountText"></p>
+        </div>
+        <div id="previewContainer" class="preview-container"></div>
+        <button id="downloadBtn" class="btn btn-primary" type="button">Download Clean PDF</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
